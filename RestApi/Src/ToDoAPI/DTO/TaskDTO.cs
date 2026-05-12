@@ -1,6 +1,6 @@
 public class TaskDTO
 {
-    public string Title { get; set; }
-    public string ListTitle { get; set; }
+    public int ListId { get; set; }
+    public required string ListTitle { get; set; }
 
 }

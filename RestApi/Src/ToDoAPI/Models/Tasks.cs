@@ -1,18 +1,9 @@
 public class Tasks
 {
-    int Id {get;set;}
-    string Title {get;set;}
-    bool IsComplete {get;set;}
-    string ListTitle {get;set;}
-
-    public Tasks(int id, string title, string listtitle)
-    {
-        Id = id;
-        Title = title;
-        ListTitle = listtitle;
-        IsComplete = false;
-
-
-    }
+    public int ID { get; set; }
+    public required string Title { get; set; }
+    public int ListID { get; set; }
+    public bool IsComplete { get; set; }
+    public TaskList? List { get; set; }
 
 }
