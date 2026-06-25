@@ -13,3 +13,8 @@ The task should be "checkable" (Completed / Not Completed)
 
 ## STRUCTURE 
 
+
+## Snakk med Jovia
+
+liste med primary key
+

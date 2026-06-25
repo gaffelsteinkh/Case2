@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ToDoAPI.Controllers;
 
 [ApiController]
-[Route("api/todo")]
+[Route("todo")]
 
 public class TaskController : ControllerBase
 {
@@ -13,25 +13,27 @@ public class TaskController : ControllerBase
         _service = service;
     }
 
-    [HttpPost]
-    public ActionResult<TaskList> CreateList([FromBody] TaskDTO dto)
+
+    [HttpPost("Lists")]
+    public ActionResult<TaskList> CreateList([FromBody] ListDTO LDTO)
     {
-        var created = _service.CreateList(dto.ListId, dto.ListTitle);
+        var created = _service.CreateList(LDTO.ListTitle);
         return Ok(created);
     }
-    [HttpPost("{listid}/Tasks")]
+
+    [HttpPost("Lists/{listid}/Tasks")]
     public ActionResult<Tasks> AddTask([FromBody] Tasks t)
     {
-        var Added = _service.AddTask(t.Title, t.ListID);
+        var Added = _service.AddTask(t.Title, t.ListId);
         return Ok(Added);
     }
 
-    [HttpGet]
+    [HttpGet("Lists/AllTasks")]
     public ActionResult<List<Tasks>> GetTasks()
     {
         return Ok(_service.GetTasks());
     }
-  
+
     [HttpPut]
     public IActionResult ComepleteTask(int id)
     {
